@@ -40,8 +40,8 @@ test_that("pagination strategies attach params correctly", {
   req <- httr2::request("https://x.test")
 
   hdr <- af_paginate_offset("header")$apply(req, 10L, 5L)
-  expect_equal(hdr$headers$limit, 10L)
-  expect_equal(hdr$headers$offset, 5L)
+  expect_equal(as.integer(hdr$headers$limit), 10L)
+  expect_equal(as.integer(hdr$headers$offset), 5L)
 
   qry <- af_paginate_offset("query")$apply(req, 10L, 0L)
   expect_match(qry$url, "limit=10", fixed = TRUE)
